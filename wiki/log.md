@@ -127,3 +127,9 @@ Backend 103 passed (including two new public-page browser tests, on alternate po
 Pages checked at 1280 and 360 px in Chrome; not checked on a real phone. Pages: [design](design.md),
 [decisions](decisions.md), [testing](testing.md), [open-items](open-items.md).
 
+## [2026-11-26] build | Review fixes for the public pages
+Hidden duplicate hover labels from screen readers, one `h1` per page, shared header, menu and footer in
+`site.js`, loading screen decided before first paint (`intro.js`), the moving line pauses on hover or tap,
+About says three steps. Backend 103 passed, frontend 35 passed; after a last CSS fix the browser journeys in
+`test_e2e.py` passed again. Still open: the placeholder contact address ([open-items](open-items.md)).
+

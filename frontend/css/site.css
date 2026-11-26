@@ -51,8 +51,9 @@
 .sh-sub { --step: 1.05s; }
 .sh .cta-row { --step: 1.25s; }
 .intro { --start: 1.4s; }
-.site-loader { position: fixed; z-index: 40; inset: 0; display: grid; place-content: center; background: #dfddda; font-size: clamp(48px, 10vw, 140px); font-weight: 200; text-transform: uppercase; animation: lift 0.7s 1.2s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
-@keyframes lift { to { transform: translateY(-100%); } }
+.intro .site-loader { display: grid; }
+.site-loader { display: none; position: fixed; z-index: 40; inset: 0; place-content: center; background: #dfddda; font-size: clamp(48px, 10vw, 140px); font-weight: 200; text-transform: uppercase; animation: lift 0.7s 1.2s cubic-bezier(0.7, 0, 0.2, 1) forwards; }
+@keyframes lift { to { transform: translateY(-100%); visibility: hidden; } }
 
 /* one room, read closely */
 .room { padding: clamp(72px, 10vw, 128px) clamp(16px, 3vw, 48px) 0; }
@@ -82,9 +83,17 @@
 .looping-strip-wrap { display: flex; overflow: hidden; }
 .looping-strip { flex: none; animation: marquee 30s linear infinite; }
 @keyframes marquee { to { transform: translateX(-100%); } }
+.looping-strip-wrap.paused .looping-strip { animation-play-state: paused; }
+@media (hover: hover) { .looping-strip-wrap:hover .looping-strip { animation-play-state: paused; } }
+/* the moving line and page titles keep the template's heading look after their tags changed */
+.looping-strip .heading-style-xl { margin: 20px 0 10px; font-weight: 200; text-transform: uppercase; white-space: nowrap; }
+.site .page-title span { display: block; }
+.site .projects-description h1 { margin: 0; text-transform: none; }
 .reveal { opacity: 0; transform: translateY(-24px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
 .reveal.in { opacity: 1; transform: none; }
 .reveal:focus-within { opacity: 1; transform: none; }
+
+@media (min-width: 768px) { .footer-content > .footer-menu:last-child { justify-self: end; } .footer-brand { justify-self: center; } }
 
 /* states Webflow's script used to drive */
 .site .projects-shade, .site .image-overlay, .site .about-sticky-trigger { display: none; }

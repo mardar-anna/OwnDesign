@@ -12,7 +12,8 @@ Sources: Stitch project "AI Interior Design Platform" (reached through the Stitc
 - Public pages (home, portfolio, features, about, contact, example plans): `frontend/css/gigi.css` (the template's
   stylesheet, unused rules removed), `frontend/css/site.css` (Atelier's additions) and `frontend/js/site.js`
   (menu, loading screen, top-to-bottom reveals, room points). No Webflow script. The pages were generated
-  once from the template and are now edited by hand; the header, menu and footer are repeated in each.
+  once from the template and are now edited by hand; `site.js` builds the shared header, menu and footer
+  (they need JavaScript), and `intro.js` decides about the loading screen before the first paint. Each page has one `h1`.
 - Sentient loads from Fontshare and the other fonts from Google Fonts ([open-items.md](open-items.md)).
 - Breakpoints: 1199 px and 767 px on app screens; 991 px, 767 px and 479 px on public pages.
 - Phones: touch sizes (44 px targets, 16 px inputs) are under `(pointer: coarse)`; short landscape screens

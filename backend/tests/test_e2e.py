@@ -359,6 +359,10 @@ def test_public_pages_menu_and_entry_paths(servers, browser):
             page.set_viewport_size({"width": width, "height": height})
             page.goto(f"{SITE}/{name}.html")
             assert not overflows(page), (name, width)
+        assert page.locator("h1").count() == 1, name
+        assert page.locator("body > header, body > footer").count() == 2, name
+        # The hover effect's second copy of a label is hidden from screen readers.
+        assert page.locator(".button-text-bottom:not([aria-hidden]), .number-bottom:not([aria-hidden])").count() == 0, name
         local = page.evaluate("[...document.querySelectorAll('img[src], a[href], link[href], script[src]')]"
                               ".map(e => e.src || e.href).filter(u => u.startsWith(location.origin))")
         for url in set(local):
@@ -375,6 +379,11 @@ def test_public_pages_menu_and_entry_paths(servers, browser):
     page.keyboard.press("Escape")
     assert button.get_attribute("aria-expanded") == "false" and page.locator("#site-menu").is_hidden()
     assert button.evaluate("node => node === document.activeElement")
+
+    # The moving line stops on a tap and restarts on the next one.
+    strip = page.locator(".looping-strip-wrap")
+    strip.click()
+    assert page.locator(".looping-strip").first.evaluate("node => getComputedStyle(node).animationPlayState") == "paused"
 
     # A point on the room photo explains itself.
     page.get_by_role("button", name="Throw").click()
@@ -393,6 +402,7 @@ def test_public_pages_show_content_without_motion(servers, browser):
     context = browser.new_context(reduced_motion="reduce")
     page = context.new_page()
     page.goto(f"{SITE}/index.html")
-    assert page.locator(".reveal, .site-loader").count() == 0
+    assert page.locator(".reveal").count() == 0
+    assert page.locator(".site-loader").is_hidden()
     assert page.locator(".sh h1").evaluate("node => getComputedStyle(node).opacity") == "1"
     context.close()
