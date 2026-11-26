@@ -119,3 +119,11 @@ journey; it has still not been run (no `backend/.env` or `uv`). Checked in Chrom
 ## [2026-11-26] test | Phone version verified against a real project
 Backend 101 passed (browser journeys, including the phone journey, on alternate ports), frontend 35 passed.
 No code changes. Pages: [testing](testing.md).
+
+## [2026-11-26] design | Gigi look across the site
+Branch `feature/gigi-design`: 13 public pages in the Gigi template's layout with Atelier text (commit `6e9db96`),
+and the app screens restyled through the tokens in `frontend/css/app.css`, with a photo beside the sign-in form.
+Backend 103 passed (including two new public-page browser tests, on alternate ports), frontend 35 passed.
+Pages checked at 1280 and 360 px in Chrome; not checked on a real phone. Pages: [design](design.md),
+[decisions](decisions.md), [testing](testing.md), [open-items](open-items.md).
+

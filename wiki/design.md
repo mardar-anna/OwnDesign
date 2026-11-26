@@ -5,16 +5,19 @@ Sources: Stitch project "AI Interior Design Platform" (reached through the Stitc
 
 ## Design system
 
-- "Architectural Atelier". Terracotta primary (`#9f3c16`, `#bf542c`), moss secondary, warm off-white
-  surfaces. Plus Jakarta Sans, Inter, JetBrains Mono. Material Symbols icons. 4 px radius on
-  controls, 8 px on cards.
-- The tokens are CSS variables at the top of `frontend/css/app.css`. New UI uses them, not new colours.
-- Brand in the UI: "ATELIER" with a green studio chip.
-- Breakpoints: 1199 px and 767 px.
+- Look of the public-domain Gigi template by Ty Hughey (`frontend/img/gigi/SOURCE.md`): warm grey paper
+  (`#e9e8e4`), black text, Sentient light serif, pill buttons, 10 px cards, hairline dividers. JetBrains Mono
+  for dimensions, Material Symbols icons. One brown accent (`--primary-bright`) for focus and canvas selection.
+- App screens: tokens are CSS variables at the top of `frontend/css/app.css`. New UI uses them, not new colours.
+- Public pages (home, portfolio, features, about, contact, example plans): `frontend/css/gigi.css` (the template's
+  stylesheet, unused rules removed), `frontend/css/site.css` (Atelier's additions) and `frontend/js/site.js`
+  (menu, loading screen, top-to-bottom reveals, room points). No Webflow script. The pages were generated
+  once from the template and are now edited by hand; the header, menu and footer are repeated in each.
+- Sentient loads from Fontshare and the other fonts from Google Fonts ([open-items.md](open-items.md)).
+- Breakpoints: 1199 px and 767 px on app screens; 991 px, 767 px and 479 px on public pages.
 - Phones: touch sizes (44 px targets, 16 px inputs) are under `(pointer: coarse)`; short landscape screens
   have their own block (`max-height: 500px`). Hover styles go inside `(hover: hover)`. The workspace tabs
   stay visible and scroll sideways. Tables that do not fit use `.stack-rows`.
-- Fonts load from Google Fonts ([open-items.md](open-items.md)).
 
 ## Screens
 
@@ -32,7 +35,7 @@ there lists the Stitch screen ids. Pulled 2026-11-19.
 | Client AI Consultant & Spatial Advisor | `frontend/consultant.html` | Built (real data only; no credits, sample suggestions or action buttons) |
 | 3D Render Views & Photorealistic Gallery | none | Reference for the renderings phase |
 
-`index.html`, `auth.html`, `projects.html` and `design.html` (brief, materials, moodboard) have no Stitch screen; they follow the design system.
+The Stitch screens now guide content and layout only; colours and type come from the Gigi look. `index.html` and the other public pages follow the template.
 
 ## Rules for turning a Stitch screen into a page
 

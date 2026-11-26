@@ -341,3 +341,58 @@ def test_phone_layout_and_touch(servers, browser, api, make_user):
         box = control.bounding_box()
         assert box["width"] > 0 and box["x"] >= 0 and box["x"] + box["width"] <= 844
     context.close()
+
+
+PUBLIC_PAGES = ["index", "portfolio", "specialties", "specialties-designers", "specialties-clients", "specialties-plans",
+                "specialties-versions", "about", "contact", "plan-apartment", "plan-living-room", "plan-home-office", "plan-kitchen"]
+
+
+def test_public_pages_menu_and_entry_paths(servers, browser):
+    context = browser.new_context(viewport={"width": 360, "height": 740})
+    page = context.new_page()
+    errors = []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+
+    # Every public page fits the narrowest phone and a phone held sideways, and its local files and links exist.
+    for name in PUBLIC_PAGES:
+        for width, height in ((360, 740), (844, 390)):
+            page.set_viewport_size({"width": width, "height": height})
+            page.goto(f"{SITE}/{name}.html")
+            assert not overflows(page), (name, width)
+        local = page.evaluate("[...document.querySelectorAll('img[src], a[href], link[href], script[src]')]"
+                              ".map(e => e.src || e.href).filter(u => u.startsWith(location.origin))")
+        for url in set(local):
+            assert page.request.get(url).ok, (name, url)
+    assert not errors
+
+    # The menu works from the keyboard and gives focus back.
+    page.goto(f"{SITE}/index.html")
+    button = page.get_by_role("button", name="Menu")
+    button.focus()
+    page.keyboard.press("Enter")
+    page.get_by_role("link", name="Portfolio").first.wait_for()
+    assert button.get_attribute("aria-expanded") == "true"
+    page.keyboard.press("Escape")
+    assert button.get_attribute("aria-expanded") == "false" and page.locator("#site-menu").is_hidden()
+    assert button.evaluate("node => node === document.activeElement")
+
+    # A point on the room photo explains itself.
+    page.get_by_role("button", name="Throw").click()
+    assert page.locator("#note-title").inner_text() == "Throw"
+
+    # The two entry paths of the app are on the home page.
+    page.locator(".sh").get_by_role("link", name="Create a studio").click()
+    page.get_by_role("heading", name="Create your studio").wait_for()
+    page.goto(f"{SITE}/index.html")
+    page.locator(".sh").get_by_role("link", name="Sign in to my projects").click()
+    page.get_by_role("heading", name="Sign in").wait_for()
+    context.close()
+
+
+def test_public_pages_show_content_without_motion(servers, browser):
+    context = browser.new_context(reduced_motion="reduce")
+    page = context.new_page()
+    page.goto(f"{SITE}/index.html")
+    assert page.locator(".reveal, .site-loader").count() == 0
+    assert page.locator(".sh h1").evaluate("node => getComputedStyle(node).opacity") == "1"
+    context.close()

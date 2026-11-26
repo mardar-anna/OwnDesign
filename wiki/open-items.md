@@ -44,3 +44,10 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - The coordinate limit is enforced in the editor only by clamping the view.
 - Two adjacent rooms from the wizard produce two overlapping walls.
 - Commit author address in the published history is the user's personal one (published by the user's choice).
+
+## Public pages (Gigi design)
+
+- Replace the placeholder `hello@example.com` on `frontend/contact.html`.
+- Some template photos may show real products or brands; the template licenses those for editorial use only. Check them before commercial use.
+- Sentient comes from Fontshare at run time; confirm its licence terms before production.
+

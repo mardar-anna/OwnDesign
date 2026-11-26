@@ -8,7 +8,8 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **AI through OpenAI API calls.** This overrides the PRD's "no paid API" constraint. The PRD text has not been updated.
 - **English-only UI** (left to right).
 - **Cloud Supabase**, in a new organisation created for this product.
-- **UI follows the Stitch project** "AI Interior Design Platform" ([design.md](design.md)).
+- **UI follows the Stitch project** "AI Interior Design Platform" for screens; its colours and type were later replaced (next line).
+- **The site takes the Gigi template's look**, photos and page layouts, with text rewritten for Atelier. The home page opens with a full photo and text that appears from top to bottom, then a clickable room ([design.md](design.md)).
 - **GitHub repository is public.** The user chose to publish with the existing commit author address.
 - **Stitch screens for later phases stay as references** in `design/stitch/`; the two that match Phase 1 (client portal, studio dashboard) are built with real data only.
 - **Working rules** in `CLAUDE.md`: plan first, Fable 5.2, three kinds of tests, security review at every stage, commit per finished piece of code, subagents for specialist work, memory in `wiki/`.
@@ -23,4 +24,7 @@ Each line: the decision, who made it, why. Dates are in [log.md](log.md).
 - **Phase 2 data model:** the brief is one JSON document per project; finishes and the moodboard are saved as a whole set (delete then insert, not atomic, saving again recovers).
 - **Consultant memory policy** (PRD 5.4 leaves it open): messages are stored per project and user, private to that user, capped at 30 a day per user. A failed OpenAI call still uses a slot because it may have been billed.
 - **Images go through the backend**, not directly to storage, so type, size, count and access are checked in one place.
+- **No invented people or quotes** on public pages: the template's team and testimonials were removed, and its sample projects are marked as examples.
+- **Sentient is linked from Fontshare, not committed**, because publishing the font files in a public repository could count as redistribution.
+- **Contact is an email link** (placeholder address): there is no endpoint to receive a form.
 - **Later-phase widgets shown in Stitch are left out** (AI advisor, credits, budget, compliance badges) so the UI shows no fake data.

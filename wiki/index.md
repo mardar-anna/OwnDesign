@@ -16,7 +16,7 @@ Project memory for Atelier. Rules for maintaining it are in [`../CLAUDE.md`](../
 
 ## Design
 
-- [design.md](design.md): the Stitch design system, the eight screens and their state, rules for turning a screen into a page.
+- [design.md](design.md): the Gigi-based design system, the eight Stitch screens and their state, rules for turning a screen into a page.
 
 ## History
 
