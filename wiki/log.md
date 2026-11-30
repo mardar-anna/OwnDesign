@@ -302,3 +302,11 @@ App is not allowed on the fork. No test push of code was made. Pages: [log](log.
 Retried after the contributor saved the Railway GitHub App repository access: both `dev` triggers are refused with
 the same error. Community reports suggest reinstalling the app; not tried yet. Nothing changed in Railway. Pages:
 [log](log.md).
+
+
+## [2026-11-30] infra | Automatic deploys on dev working
+After the Railway GitHub App was installed with access to all of the contributor's repositories, both `dev` triggers
+were created. Pushing `62f0889` (two comment lines) deployed both services; health, front page and `config.js` answered.
+Frontend tests 62 passed; backend without browser tests 91 passed. The full backend run had 91 passed, 6 browser
+tests failed while another local app held ports 8000 and 5500. No security review (comment and wiki changes only).
+Pages: [deployment](deployment.md), [open-items](open-items.md).
