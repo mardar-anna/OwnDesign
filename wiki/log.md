@@ -344,3 +344,9 @@ Plan approved by the contributor; commit `b717e49` on `feature/plan-png-export`.
 (temporary copy on ports 8111 and 5611, deleted afterwards), frontend 65 passed. Security review of this commit: no
 high or medium finding (done in the main session). Not merged to `dev`. Pages: [overview](overview.md),
 [testing](testing.md).
+
+
+## [2026-11-30] infra | PNG download released to dev
+At the contributor's request the fork's `dev` was fast-forwarded to `464af9e`. Both `dev` services deployed; health
+answered 200, and on the deployed site a guest draft downloaded as a PNG on desktop and phone widths. `production`
+unchanged. Pages: [overview](overview.md).
