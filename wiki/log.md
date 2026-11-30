@@ -228,3 +228,10 @@ New branch from `feature/gigi-design` with `dev` at `ac28aff` merged in; both so
 in this log and in testing resolved by keeping both sides. Backend 103 passed (on alternate ports), frontend 61
 passed. The 3D walkthrough and branding preview were not visually checked with the Gigi look. Not pushed.
 Pages: [testing](testing.md).
+
+
+## [2026-11-30] build | Merge fixes: walkthrough on phones, branding font
+Visual check of the merged branch (headless Chrome, 360 to 1280 px) found the 3D walkthrough button hidden on
+phones by the phone stylesheet, and `branding.html` not loading the app font. Both fixed, tests first: the phone
+journey now opens the walkthrough upright and sideways. Backend 103 passed, frontend 62 passed. Not checked on a
+real phone or on signed-in pages by eye. Not pushed. Pages: [testing](testing.md).

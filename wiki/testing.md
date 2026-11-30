@@ -55,6 +55,9 @@ failed in its first step. Not yet seen: a green `backend` run. It waits for the 
 
 ## Last result
 
+2026-11-30 (`feature/design`, after the phone walkthrough and branding font fixes): backend 103 passed, browser
+journeys included, on ports 8011 and 5511; frontend 62 passed. Earlier results:
+
 2026-11-30 (`feature/design`: `dev` at `ac28aff` merged into `feature/gigi-design`): backend 103 passed, browser
 journeys included, in a temporary copy on ports 8011 and 5511 (another local app held 8000 and 5500);
 frontend 61 passed. Earlier results:
