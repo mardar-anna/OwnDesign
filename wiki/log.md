@@ -242,3 +242,9 @@ real phone or on signed-in pages by eye. Not pushed. Pages: [testing](testing.md
 hardening note (the Fontshare stylesheet) is in [open-items](open-items.md). The vendored three.js was not
 re-checked. The unpublished commits were re-authored with a no-reply address; the merge is `6d4409f`, the fixes
 `b1208e7`. `feature/design` pushed to the contributor's fork; no pull request. Pages: [open-items](open-items.md).
+
+
+## [2026-11-30] docs | Branch feature/gigi-design deleted
+Deleted locally and on the contributor's fork at the user's request, after checking that all its commits (last one
+`0362170`) are in `feature/design` and finding no open pull request from it. Earlier entries keep the old name.
+The Gigi design now lives on `feature/design`. Pages: [log](log.md).
