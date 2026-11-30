@@ -101,6 +101,9 @@ Several findings fixed (suspended studios, upload race, consultant cap and conte
 ## [2026-11-23] test | Phase 2 verified
 Backend 94 passed, frontend 31 passed. Pages: [testing](testing.md).
 
+## [2026-11-23] security | Review of the Phase 2 frontend
+No exploitable finding. Two hardening notes recorded in [open-items](open-items.md). Pages: [security](security.md).
+
 ## [2026-11-26] build | Phone version (branch feature/mobile)
 Touch: items are placed on lift, two fingers pan and zoom. CSS: dynamic viewport height, safe areas, 44 px
 targets, 16 px inputs, hover only on hover devices, visible tabs and sign in/out, landscape editor, stacked

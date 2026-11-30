@@ -20,6 +20,8 @@ Remove an item when it is resolved and note the resolution in [log.md](log.md).
 - **Studio dashboard** does not link project cards to the brief, finishes or moodboard; designers reach them through the editor.
 - Phone layout is checked in Chrome emulation only; it still needs a real iOS and Android device.
 
+- **Hardening (frontend review).** `frame-ancestors` cannot be set by the meta CSP; send it from the static host before production. `safeImageUrl` accepts any http(s) host; restrict it to https and the storage origin, with a matching `img-src`.
+
 ## Studio branding
 
 `branding.html` is a browser-only preview. Still needed: storage and a table for the logo and colours,
