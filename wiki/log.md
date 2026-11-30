@@ -248,3 +248,8 @@ re-checked. The unpublished commits were re-authored with a no-reply address; th
 Deleted locally and on the contributor's fork at the user's request, after checking that all its commits (last one
 `0362170`) are in `feature/design` and finding no open pull request from it. Earlier entries keep the old name.
 The Gigi design now lives on `feature/design`. Pages: [log](log.md).
+
+
+## [2026-11-30] build | feature/design pushed to the fork's dev
+At the user's request, a fast-forward of the contributor fork's `dev` to `feature/design`. The shared repository's
+`dev` is unchanged and no pull request was opened. Pages: [log](log.md).
