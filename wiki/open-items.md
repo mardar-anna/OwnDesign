@@ -53,6 +53,8 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 
 ## Before production
 
+- FastAPI serves `/docs` and `/openapi.json` by default, which publishes the API schema; decide whether production keeps them.
+
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - Rate limiting on the API.
 - `connect-src` in the content security policy, per environment.

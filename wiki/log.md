@@ -261,3 +261,8 @@ At the user's request, a fast-forward of the contributor fork's `dev` to `featur
 ## [2026-11-30] docs | Branch feature/mobile deleted
 Deleted locally and on the contributor's fork at the user's request, after finding no open pull request from it and
 that its last commit (`fca709a`) is in `feature/design`. Earlier entries keep the old name. Pages: [log](log.md).
+
+
+## [2026-11-30] security | Shared dev (Railway files) merged into feature/design, reviewed
+Conflict in this log resolved in date order. Backend 103 passed, frontend 62 passed. A security-reviewer subagent
+on the deployment files found no critical, high or medium issue; one low note is in [open-items](open-items.md).
