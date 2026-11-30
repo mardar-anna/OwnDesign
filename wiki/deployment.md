@@ -25,8 +25,10 @@ One Railway project, `OwnDesign`, with two environments. Each has two services f
 
 ## Still to do
 
-- **Automatic deploys.** Railway has no GitHub access to the fork, so a push deploys nothing. Install the
-  Railway GitHub App on the fork, then add a trigger per service and environment.
+- **Automatic deploys.** Not working: no service has a deployment trigger, although both `dev` services show the
+  fork and the `dev` branch as their source. Creating a trigger through the API fails with "no one in the project
+  has access" to the fork. The Railway account needs its GitHub account connected, with the Railway GitHub App
+  allowed on the fork; then add a trigger per service and environment.
 - **Dev Supabase:** add the dev frontend's `/auth.html` to the allowed redirect URLs.
 - **Production:** create its Supabase project, apply `supabase/migrations`, set its auth URLs, enter the five
   Supabase variables in Railway, connect both services to `main`, and verify.

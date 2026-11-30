@@ -283,3 +283,10 @@ deployed site. Pages: [deployment](deployment.md).
 The user installed the Railway GitHub App and connected the `dev` branch to both `dev` services in the dashboard;
 root directories and settings read back unchanged. This commit is the push that tests automatic deploys.
 Pages: [log](log.md).
+
+
+## [2026-11-30] infra | Automatic deploys on dev still blocked
+Neither `dev` service had a deployment trigger. Creating both through the API was refused: no one in the Railway
+project has access to the fork. This corrects the earlier expectation that the dashboard connection was enough; the
+wiki-only test push could not show it, because the watch patterns exclude it. Nothing changed in Railway. Pages:
+[deployment](deployment.md).
