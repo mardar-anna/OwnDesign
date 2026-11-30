@@ -277,3 +277,9 @@ cross-service variables. Automatic deploys wait for GitHub access. Pages: [deplo
 ## [2026-11-30] test | Deployed dev verified
 Health, CORS, authentication, served files and `config.js` checked; four browser journeys passed against the
 deployed site. Pages: [deployment](deployment.md).
+
+
+## [2026-11-30] infra | Railway GitHub access for the fork
+The user installed the Railway GitHub App and connected the `dev` branch to both `dev` services in the dashboard;
+root directories and settings read back unchanged. This commit is the push that tests automatic deploys.
+Pages: [log](log.md).
