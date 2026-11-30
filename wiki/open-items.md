@@ -82,5 +82,5 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 
 - Replace the placeholder `hello@example.com` on `frontend/contact.html`.
 - Some template photos may show real products or brands; the template licenses those for editorial use only. Check them before commercial use.
-- Sentient comes from Fontshare at run time; confirm its licence terms before production.
+- Sentient comes from Fontshare at run time; confirm its licence terms before production. Self-hosting it would also remove a third-party stylesheet from the sign-in page.
 

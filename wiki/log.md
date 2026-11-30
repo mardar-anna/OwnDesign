@@ -235,3 +235,10 @@ Visual check of the merged branch (headless Chrome, 360 to 1280 px) found the 3D
 phones by the phone stylesheet, and `branding.html` not loading the app font. Both fixed, tests first: the phone
 journey now opens the walkthrough upright and sideways. Backend 103 passed, frontend 62 passed. Not checked on a
 real phone or on signed-in pages by eye. Not pushed. Pages: [testing](testing.md).
+
+
+## [2026-11-30] security | Review of feature/design, then push to the fork
+`security-review` against `origin/main` with one security-reviewer subagent: no high or medium finding. One
+hardening note (the Fontshare stylesheet) is in [open-items](open-items.md). The vendored three.js was not
+re-checked. The unpublished commits were re-authored with a no-reply address; the merge is `6d4409f`, the fixes
+`b1208e7`. `feature/design` pushed to the contributor's fork; no pull request. Pages: [open-items](open-items.md).
