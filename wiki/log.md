@@ -310,3 +310,10 @@ were created. Pushing `62f0889` (two comment lines) deployed both services; heal
 Frontend tests 62 passed; backend without browser tests 91 passed. The full backend run had 91 passed, 6 browser
 tests failed while another local app held ports 8000 and 5500. No security review (comment and wiki changes only).
 Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+
+## [2026-11-30] infra | Railway services moved to EU West
+Approved by the contributor as part of creating production. All four service instances now run in Amsterdam only.
+The first `dev` backend change kept the old region beside the new one and that deployment failed; after removing the
+old region both `dev` services deployed, `/health` and the front page answered 200. The production Supabase project is
+not created yet. Pages: [deployment](deployment.md).

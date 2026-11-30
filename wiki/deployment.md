@@ -23,6 +23,8 @@ One Railway project, `OwnDesign`, with two environments. Each has two services f
   and `frontend/railway.json` are set on the services themselves. Editing those files does not change Railway;
   change the service settings too, or move both to `.railway/railway.ts`.
 
+All services in both environments run in Railway's EU West region (Amsterdam), near the database.
+
 ## Still to do
 
 - **Production automatic deploys:** add a deployment trigger for each service when production is connected to `main`.
