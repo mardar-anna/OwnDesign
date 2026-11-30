@@ -350,3 +350,10 @@ high or medium finding (done in the main session). Not merged to `dev`. Pages: [
 At the contributor's request the fork's `dev` was fast-forwarded to `464af9e`. Both `dev` services deployed; health
 answered 200, and on the deployed site a guest draft downloaded as a PNG on desktop and phone widths. `production`
 unchanged. Pages: [overview](overview.md).
+
+
+## [2026-11-30] infra | PNG download released to production
+At the contributor's request the fork's `main` was fast-forwarded to `8a084bb`; its automatic deploy worked for both
+`production` services. Health 200, a database read answered, pages 200, and a guest draft downloaded as a PNG at desktop
+and phone widths on the live site. Signed-in use was not tested there. Pages: [overview](overview.md),
+[deployment](deployment.md).

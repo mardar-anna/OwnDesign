@@ -39,7 +39,7 @@ with access to the fork.
 
 ## Checked on `production`
 
-Deployed commit `0888ffc`. Health 200; front and sign-in pages 200; `config.example.js` and `.env` 404; `js/config.js`
+First checked at commit `0888ffc`; `8a084bb` (PNG download) deployed later the same day. Health 200; front and sign-in pages 200; `config.example.js` and `.env` 404; `js/config.js`
 points at the production backend and project; CORS accepts the production frontend and refuses the `dev` one;
 unauthenticated API 401; an unknown studio answers 404, which reads the database with the secret key. Sign-up,
 sign-in and the browser journeys were not run.

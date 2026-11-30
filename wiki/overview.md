@@ -45,7 +45,7 @@ designer work on the same floor plan. AI assistance comes in later phases.
 
 ## Built: plan download (PNG)
 
-Released to the fork's `dev` on 2026-11-30; not in `production`. A **Download PNG** button in the editor saves the plan
+Released to the fork's `dev` and to `production` on 2026-11-30. A **Download PNG** button in the editor saves the plan
 on screen with room names, areas, wall lengths, the saved version (or "unsaved draft"), the date and the
 conceptual-plan notice (`frontend/js/editor/export.js`). A first part of
 [../specs/plan-export.md](../specs/plan-export.md): no PDF, DXF, paper sizes, version picker or activity record.
