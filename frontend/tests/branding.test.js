@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
@@ -55,4 +56,10 @@ test("validateLogoFile checks presence, type and the 2 MB limit", () => {
   assert.match(validateLogoFile({ type: "image/png", size: 0 }), /empty/);
   assert.match(validateLogoFile({ type: "image/png", size: MAX_LOGO_BYTES + 1 }), /2 MB/);
   assert.equal(validateLogoFile({ type: "image/webp", size: MAX_LOGO_BYTES }), null);
+});
+
+test("the branding page loads the app's font", () => {
+  const font = (page) => readFileSync(new URL(`../${page}`, import.meta.url), "utf8").match(/https:\/\/api\.fontshare\.com[^"]+/)?.[0];
+  assert.ok(font("editor.html"));
+  assert.equal(font("branding.html"), font("editor.html"));
 });

@@ -309,6 +309,17 @@ def test_phone_layout_and_touch(servers, browser, api, make_user):
     redo = page.get_by_role("button", name="Redo").bounding_box()
     assert redo["x"] + redo["width"] <= 360  # every tool fits
 
+    def walkthrough_opens(width):
+        button = page.get_by_role("button", name="3D walkthrough")
+        edges = button.bounding_box()
+        assert edges and edges["x"] >= 0 and edges["x"] + edges["width"] <= width
+        button.tap()
+        page.locator("#walk canvas[data-position]").wait_for()
+        page.get_by_role("button", name="Back to 2D plan").tap()
+        page.locator("#walk").wait_for(state="hidden")
+
+    walkthrough_opens(360)
+
     furniture = page.locator("#canvas [data-kind=furniture]")
     canvas = page.locator("#canvas")
     box = canvas.bounding_box()
@@ -343,6 +354,9 @@ def test_phone_layout_and_touch(servers, browser, api, make_user):
     page.set_viewport_size({"width": 740, "height": 360})
     box = canvas.bounding_box()
     assert box["height"] > 150 and box["y"] + box["height"] <= 360
+    walkthrough_opens(740)
+    button, zoom = page.locator("#walk-open").bounding_box(), page.locator("#zoom").bounding_box()
+    assert button["x"] + button["width"] <= zoom["x"]  # floating over the canvas, clear of the zoom buttons
 
     # A saved project has four tabs: sideways, they must not push the home link or sign out off the screen.
     client = make_user("e2e-phone-client")
