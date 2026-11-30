@@ -296,3 +296,9 @@ wiki-only test push could not show it, because the watch patterns exclude it. No
 After the contributor connected GitHub to Railway, the account lists the GitHub login, but creating both `dev`
 triggers fails with the same "no one in the project has access" error. Likely cause, not confirmed: the Railway GitHub
 App is not allowed on the fork. No test push of code was made. Pages: [log](log.md).
+
+
+## [2026-11-30] infra | Third Railway trigger attempt refused
+Retried after the contributor saved the Railway GitHub App repository access: both `dev` triggers are refused with
+the same error. Community reports suggest reinstalling the app; not tried yet. Nothing changed in Railway. Pages:
+[log](log.md).
