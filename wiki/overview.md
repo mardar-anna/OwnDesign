@@ -43,6 +43,13 @@ designer work on the same floor plan. AI assistance comes in later phases.
 - Keyboard (any layout), drag to look, and on-screen buttons. Walls and windows block, doorways let through.
 - Heights are assumed, because the plan stores none ([architecture.md](architecture.md)).
 
+## Built: plan download (PNG)
+
+On the branch `feature/plan-png-export`, not yet released. A **Download PNG** button in the editor saves the plan
+on screen with room names, areas, wall lengths, the saved version (or "unsaved draft"), the date and the
+conceptual-plan notice (`frontend/js/editor/export.js`). A first part of
+[../specs/plan-export.md](../specs/plan-export.md): no PDF, DXF, paper sizes, version picker or activity record.
+
 ## Not built yet
 
 Renderings, budget, dossier,

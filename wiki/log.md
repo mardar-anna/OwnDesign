@@ -337,3 +337,10 @@ Pages: [deployment](deployment.md), [open-items](open-items.md).
 Railway is on a trial: 27 days and about 5 USD of credit left. `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (development
 values) added to the fork's `ci` environment. The secret key is still needed before CI can pass and before deploys can
 wait for it. The contributor reported that the deployment works, without listing the steps tried. Pages: [log](log.md).
+
+
+## [2026-11-30] build | Download the plan as a PNG
+Plan approved by the contributor; commit `b717e49` on `feature/plan-png-export`. Backend and browser tests 104 passed
+(temporary copy on ports 8111 and 5611, deleted afterwards), frontend 65 passed. Security review of this commit: no
+high or medium finding (done in the main session). Not merged to `dev`. Pages: [overview](overview.md),
+[testing](testing.md).
