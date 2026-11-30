@@ -66,6 +66,47 @@ def overflows(page) -> bool:
     return page.evaluate("document.documentElement.scrollWidth > window.innerWidth")
 
 
+def downloaded_png(page) -> str:
+    """Clicks Download PNG, checks the file is a 3000 px picture and returns its name."""
+    with page.expect_download() as download:
+        page.get_by_role("button", name="Download PNG").click()
+    data = Path(download.value.path()).read_bytes()
+    assert data[:8] == b"\x89PNG\r\n\x1a\n"
+    assert max(int.from_bytes(data[16:20], "big"), int.from_bytes(data[20:24], "big")) == 3000
+    return download.value.suggested_filename
+
+
+def test_png_download_of_an_empty_plan_and_on_a_phone(servers, browser):
+    context = browser.new_context(viewport={"width": 360, "height": 740})
+    page = context.new_page()
+    errors, downloads = [], []
+    page.on("pageerror", lambda error: errors.append(str(error)))
+    page.on("download", lambda download: downloads.append(download))
+    page.goto(f"{SITE}/about.html")
+
+    def open_draft(walls: str):
+        page.evaluate("""async (walls) => {
+            const P = await import('/js/plan.js'), S = await import('/js/store.js');
+            const plan = walls === 'none' ? P.emptyPlan() : P.fromRooms([{ name: 'חדר 😀 <b>', type: 'living', width: 500, length: 400 }]);
+            S.save(S.KEYS.draft, { name: '', property_type: 'new_build', studio: { id: 's', name: 'Studio', slug: 's' }, plan });
+        }""", walls)
+        page.goto(f"{SITE}/editor.html")
+        page.locator("#export-png").wait_for()
+        page.locator("#tools button").first.wait_for()
+
+    open_draft("none")
+    page.get_by_role("button", name="Download PNG").click()
+    page.get_by_text("There is nothing to download yet").wait_for()
+    assert not downloads
+
+    open_draft("one room")
+    box = page.get_by_role("button", name="Download PNG").bounding_box()
+    assert box["x"] >= 0 and box["x"] + box["width"] <= 360 and not overflows(page)
+    assert downloaded_png(page) == "floor-plan-unsaved-draft.png"
+    assert not errors
+    context.close()
+
+
 def test_guest_builds_plan_registers_and_saves(servers, page, api, make_user):
     designer = make_user("e2e-designer")
     studio = api.post("/v1/studios", json={"name": "E2E Studio"}, headers=designer.headers).json()["data"]
@@ -131,11 +172,17 @@ def test_guest_builds_plan_registers_and_saves(servers, page, api, make_user):
     walls.first.wait_for(state="attached")
     page.get_by_text("Saved · v1").wait_for()
     assert (walls.count(), furniture.count()) == (8, 2)
+    assert downloaded_png(page) == "e2e-flat-v1.png"
 
     # Scenario 2: move the sofa, save again, reload -> geometry and history are preserved.
     furniture.first.focus()
     page.keyboard.press("ArrowRight")
     page.get_by_text("Unsaved changes").wait_for()
+    # The picture shows what is on screen, so an unsaved change is not labelled as a saved version.
+    for _ in range(3):
+        page.locator("#zoom-in").click()
+    assert downloaded_png(page) == "e2e-flat-unsaved-draft.png"
+    assert downloaded_png(page) == "e2e-flat-unsaved-draft.png"  # a second download works too
     page.locator("#save").click()
     page.get_by_role("button", name="Save version").click()
     page.get_by_text("Saved · v2").wait_for()

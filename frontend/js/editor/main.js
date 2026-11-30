@@ -5,6 +5,7 @@ import { FURNITURE, FURNITURE_BY_TYPE } from "../catalog.js";
 import * as P from "../plan.js";
 import { KEYS, load, save as store } from "../store.js";
 import { $, action, h, run, showStudio, toast } from "../ui.js";
+import { downloadPng } from "./export.js";
 import { renderInspector } from "./panel.js";
 import { attachPointer, zoomAt } from "./pointer.js";
 import { draw, visibleArea } from "./render.js";
@@ -367,6 +368,11 @@ function buildChrome(name, role) {
   $("#zoom-in").addEventListener("click", () => zoomBy(1 / 1.25));
   $("#zoom-out").addEventListener("click", () => zoomBy(1.25));
   $("#zoom-fit").addEventListener("click", fit);
+  $("#export-png").addEventListener("click", action(() => {
+    const latest = state.versions?.[0];
+    const version = latest && !isDirty() ? `v${latest.version_no}` : "unsaved draft";
+    return downloadPng(editor.plan, { name: $("#crumb-name").textContent, version });
+  }));
   $("#walk-open").addEventListener("click", openWalk);
   $("#walk-close").addEventListener("click", () => closeWalk?.());
   $("#save").addEventListener("click", openSave);

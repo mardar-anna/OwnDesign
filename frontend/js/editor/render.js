@@ -132,7 +132,7 @@ function roomNode(plan, room, selected, scale) {
 }
 
 // One length label per distinct wall position, so two rooms sharing a wall are not labelled twice.
-function dimensions(plan, scale) {
+function dimensions(plan, scale, alongWalls) {
   const font = Math.max(12, 10 * scale);
   const seen = new Set();
   return plan.walls.flatMap((wall) => {
@@ -145,7 +145,11 @@ function dimensions(plan, scale) {
     const off = wall.thickness / 2 + font * 1.2;
     const nx = -(wall.y2 - wall.y1) / length;
     const ny = (wall.x2 - wall.x1) / length;
-    return [svg("text", { x: mx - nx * off, y: my - ny * off + font * 0.35, "text-anchor": "middle", "font-size": font, class: "dim" }, `${metres(length)} m`)];
+    const x = mx - nx * off;
+    const y = my - ny * off;
+    // In the download, a steep wall's length is turned to run along it, so it does not cover the wall.
+    const turn = alongWalls && Math.abs(ny) < Math.abs(nx) ? `rotate(-90 ${x} ${y})` : null;
+    return [svg("text", { x, y: y + font * 0.35, "text-anchor": "middle", "font-size": font, class: "dim", transform: turn }, `${metres(length)} m`)];
   });
 }
 
@@ -166,18 +170,25 @@ function selectionOverlay(plan, selection, scale) {
   return [];
 }
 
-export function draw(canvas, { plan, selection, preview }) {
-  const area = visibleArea(canvas);
+// The plan itself, shared by the editor canvas and the PNG download.
+export function planNodes(plan, selection, scale, alongWalls = false) {
   const walls = new Map(plan.walls.map((wall) => [wall.id, wall]));
   const is = (kind, id) => selection?.kind === kind && selection.id === id;
+  return [
+    plan.furniture.map((item) => furnitureNode(item, is("furniture", item.id))),
+    plan.walls.map((wall) => wallNode(wall, is("walls", wall.id))),
+    plan.openings.map((opening) => openingNode(opening, walls.get(opening.wallId), is("openings", opening.id))),
+    dimensions(plan, scale, alongWalls),
+    plan.rooms.map((room) => roomNode(plan, room, is("rooms", room.id), scale)),
+  ];
+}
+
+export function draw(canvas, { plan, selection, preview }) {
+  const area = visibleArea(canvas);
   canvas.replaceChildren(
     ...[
       grid(area),
-      plan.furniture.map((item) => furnitureNode(item, is("furniture", item.id))),
-      plan.walls.map((wall) => wallNode(wall, is("walls", wall.id))),
-      plan.openings.map((opening) => openingNode(opening, walls.get(opening.wallId), is("openings", opening.id))),
-      dimensions(plan, area.scale),
-      plan.rooms.map((room) => roomNode(plan, room, is("rooms", room.id), area.scale)),
+      ...planNodes(plan, selection, area.scale),
       selectionOverlay(plan, selection, area.scale),
       preview && [
         svg("line", { ...preview, class: "preview", "stroke-width": 3 * area.scale, "pointer-events": "none" }),
