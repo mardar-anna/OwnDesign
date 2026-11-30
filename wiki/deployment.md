@@ -10,7 +10,7 @@ One Railway project, `OwnDesign`, with two environments. Each has two services f
 | Environment | Branch | Supabase project | State on 2026-11-30 |
 |---|---|---|---|
 | `dev` | `dev` | the development project | both services deployed and checked |
-| `production` | `main` | a separate project, still to be created | not deployed |
+| `production` | `main` | a separate project (migrated) | not deployed |
 
 | Service | Root directory | Build | Variables (names only) |
 |---|---|---|---|
@@ -29,8 +29,10 @@ All services in both environments run in Railway's EU West region (Amsterdam), n
 
 - **Production automatic deploys:** add a deployment trigger for each service when production is connected to `main`.
 - **Dev Supabase:** add the dev frontend's `/auth.html` to the allowed redirect URLs.
-- **Production:** create its Supabase project, apply `supabase/migrations`, set its auth URLs, enter the five
-  Supabase variables in Railway, connect both services to `main`, and verify.
+- **Production:** enter `SUPABASE_SECRET_KEY` on the backend, connect both services to `main`, verify, and configure
+  custom SMTP. Done: project created, migrations applied, auth URLs, 8-character minimum and email confirmation set
+  from a temporary copy of `supabase/config.toml` (the committed file keeps development values), URL and publishable
+  key set on both services.
 
 ## Automatic deploys
 

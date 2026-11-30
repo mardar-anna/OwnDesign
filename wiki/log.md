@@ -317,3 +317,10 @@ Approved by the contributor as part of creating production. All four service ins
 The first `dev` backend change kept the old region beside the new one and that deployment failed; after removing the
 old region both `dev` services deployed, `/health` and the front page answered 200. The production Supabase project is
 not created yet. Pages: [deployment](deployment.md).
+
+
+## [2026-11-30] infra | Production database and auth settings
+The contributor created the production Supabase project. All 6 migrations applied; the 13 public tables have row-level
+security and the same client privileges and policy counts as `dev`. Auth settings pushed (production URLs, minimum
+password 8, email confirmation on). Supabase URL and publishable key set in Railway `production`, without deploying.
+Pages: [deployment](deployment.md).
