@@ -10,7 +10,7 @@ One Railway project, `OwnDesign`, with two environments. Each has two services f
 | Environment | Branch | Supabase project | State on 2026-11-30 |
 |---|---|---|---|
 | `dev` | `dev` | the development project | both services deployed and checked |
-| `production` | `main` | a separate project (migrated) | not deployed |
+| `production` | `main` | a separate project (migrated) | both services deployed and checked |
 
 | Service | Root directory | Build | Variables (names only) |
 |---|---|---|---|
@@ -27,18 +27,22 @@ All services in both environments run in Railway's EU West region (Amsterdam), n
 
 ## Still to do
 
-- **Production automatic deploys:** add a deployment trigger for each service when production is connected to `main`.
 - **Dev Supabase:** add the dev frontend's `/auth.html` to the allowed redirect URLs.
-- **Production:** enter `SUPABASE_SECRET_KEY` on the backend, connect both services to `main`, verify, and configure
-  custom SMTP. Done: project created, migrations applied, auth URLs, 8-character minimum and email confirmation set
-  from a temporary copy of `supabase/config.toml` (the committed file keeps development values), URL and publishable
-  key set on both services.
+- **Production:** configure custom SMTP before real users register; verify sign-up, sign-in and saving a plan.
 
 ## Automatic deploys
 
-Both `dev` services have a deployment trigger on the fork's `dev` branch (not waiting for CI). Verified 2026-11-30:
+Every service has a deployment trigger on the fork: `dev` services on `dev`, `production` services on `main` (not
+waiting for CI). Verified 2026-11-30:
 pushing `62f0889` deployed both. Creating the triggers was refused until the Railway GitHub App was installed again
 with access to the fork.
+
+## Checked on `production`
+
+Deployed commit `0888ffc`. Health 200; front and sign-in pages 200; `config.example.js` and `.env` 404; `js/config.js`
+points at the production backend and project; CORS accepts the production frontend and refuses the `dev` one;
+unauthenticated API 401; an unknown studio answers 404, which reads the database with the secret key. Sign-up,
+sign-in and the browser journeys were not run.
 
 ## Checked on `dev`
 

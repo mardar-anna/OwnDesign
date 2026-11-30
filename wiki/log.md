@@ -324,3 +324,10 @@ The contributor created the production Supabase project. All 6 migrations applie
 security and the same client privileges and policy counts as `dev`. Auth settings pushed (production URLs, minimum
 password 8, email confirmation on). Supabase URL and publishable key set in Railway `production`, without deploying.
 Pages: [deployment](deployment.md).
+
+
+## [2026-11-30] infra | Production deployed from main
+The contributor added the production secret key. Both services connected to the fork's `main` with a trigger each, and
+deployed `0888ffc`. Health, served files, `config.js`, CORS, authentication and a database read checked; sign-up and
+browser journeys not run. `main` was not moved. A push to `main` has not yet tested its automatic deploy.
+Pages: [deployment](deployment.md), [open-items](open-items.md).
