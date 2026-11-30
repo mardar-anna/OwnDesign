@@ -266,3 +266,14 @@ that its last commit (`fca709a`) is in `feature/design`. Earlier entries keep th
 ## [2026-11-30] security | Shared dev (Railway files) merged into feature/design, reviewed
 Conflict in this log resolved in date order. Backend 103 passed, frontend 62 passed. A security-reviewer subagent
 on the deployment files found no critical, high or medium issue; one low note is in [open-items](open-items.md).
+
+
+## [2026-11-30] infra | Railway project with dev and production
+Plan approved by the user. Project, two services, two environments, four domains and the service settings created;
+`dev` deployed from the fork's `dev` branch (commit `2147052`). `production` has only its settings and the two
+cross-service variables. Automatic deploys wait for GitHub access. Pages: [deployment](deployment.md),
+[index](index.md), [open-items](open-items.md), [security](security.md).
+
+## [2026-11-30] test | Deployed dev verified
+Health, CORS, authentication, served files and `config.js` checked; four browser journeys passed against the
+deployed site. Pages: [deployment](deployment.md).

@@ -76,6 +76,11 @@ served locally. The three vendored files are byte for byte the published npm pac
 compared at merge time). The guard against oversized plans counts wall cuts, not boxes: the largest plan the
 server accepts still makes the viewer's own tab sluggish ([open-items.md](open-items.md)).
 
+## Deployment secrets
+
+On Railway the Supabase values live in service variables per environment ([deployment.md](deployment.md)).
+The secret key is set only on `backend`. The dev values were piped from `backend/.env` without being printed.
+
 ## Every stage
 
 Run the `security-review` skill on the branch's local commits before pushing (`CLAUDE.md`, step 7), and add

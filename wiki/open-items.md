@@ -58,7 +58,7 @@ Studio branding, project dossier and export, 3D renderings: designs are in
 - Turn email confirmation on and configure SMTP. While it is off, someone can register with another person's address and it is shown to the designer as the client's email.
 - Rate limiting on the API.
 - `connect-src` in the content security policy, per environment.
-- Railway deployment files and environments.
+- Railway: automatic deploys and the production environment are not set up yet ([deployment.md](deployment.md)).
 - Sign-out does not invalidate an already issued token before it expires.
 
 ## CI
