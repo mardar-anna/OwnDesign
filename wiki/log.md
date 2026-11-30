@@ -331,3 +331,9 @@ The contributor added the production secret key. Both services connected to the 
 deployed `0888ffc`. Health, served files, `config.js`, CORS, authentication and a database read checked; sign-up and
 browser journeys not run. `main` was not moved. A push to `main` has not yet tested its automatic deploy.
 Pages: [deployment](deployment.md), [open-items](open-items.md).
+
+
+## [2026-11-30] infra | Trial checked, two CI secrets added
+Railway is on a trial: 27 days and about 5 USD of credit left. `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` (development
+values) added to the fork's `ci` environment. The secret key is still needed before CI can pass and before deploys can
+wait for it. The contributor reported that the deployment works, without listing the steps tried. Pages: [log](log.md).
